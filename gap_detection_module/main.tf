@@ -16,9 +16,10 @@ locals {
   base_url      = "https://console.aws.amazon.com/states/home"
   execution_url = "${local.base_url}?region=${local.region}#/executions/details"
   state_machines = var.state_machine_name_lst
+  execution_account_id = split(":", var.report_granules_topic_arn)[4]
   execution_prefix_lst = [
           for name in local.state_machines :
-          "${local.execution_url}/arn:aws:states:${local.region}:${local.account_id}:execution:${name}"
+          "${local.execution_url}/arn:aws:states:${local.region}:${local.execution_account_id}:execution:${name}"
         ]
   gap_functions = {
     gapUpdate = {
